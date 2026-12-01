@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">SavitsinAL_01_01</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="Login">Вход</string>
+    <string name="Converter">Конвертер единиц информации</string>
+    <string name="Start">Начать</string>
+    <string name="Calculate">Вычислить</string>
+    <string name="InputNum">Введите число</string>
+    <string name="From">Из</string>
+    <string name="To">В</string>
+    <string name="Bite">Байт</string>
+    <string name="Kilobite">Килобайт</string>
+    <string name="Result">Результат</string>
+    <string-array name="units">
+        <item>Байт</item>
+        <item>Килобайт</item>
+        <item>Мегабайт</item>
+        <item>Гигабайт</item>
+    </string-array>
+</resources>
