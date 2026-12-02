@@ -68,8 +68,8 @@ class CalculationFragment : Fragment() {
         txtResult = view.findViewById(R.id.Result)
 
         if (txtNumber.text.toString() != "" ||
-            txtFrom.selectedItem != "" ||
-            txtTo.selectedItem != "" ||
+            txtFrom.selectedItem != null ||
+            txtTo.selectedItem != null ||
             txtNumber.toString().toInt() >= 0)
         {
             var num : Double = txtNumber.text.toString().toDouble()
@@ -83,6 +83,7 @@ class CalculationFragment : Fragment() {
                 while (i < count)
                 {
                     result = result / 1024.0
+                    i++
                 }
             }
             else if (txtFrom.selectedItemId == txtTo.selectedItemId)
@@ -97,6 +98,7 @@ class CalculationFragment : Fragment() {
                 while (i < count)
                 {
                     result = result * 1024.0
+                    i++
                 }
             }
 
@@ -107,7 +109,7 @@ class CalculationFragment : Fragment() {
             val bundle = Bundle().apply {
                 putString("spinner1", txtFrom.selectedItem.toString())
                 putString("spinner2", txtTo.selectedItem.toString())
-                putString("result", txtResult.toString())
+                putString("result", resultString)
             }
 
             val fragmentTransaction: FragmentTransaction = parentFragmentManager.beginTransaction()

@@ -5,7 +5,12 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import androidx.fragment.app.FragmentTransaction
+import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Delay
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.time.Duration
 
 // TODO: Rename parameter arguments, choose names that match
@@ -41,6 +46,28 @@ class ResultFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        var txtFrom = view.findViewById<TextView>(R.id.FromInput)
+        var txtTo = view.findViewById<TextView>(R.id.ToInput)
+        var txtResult = view.findViewById<TextView>(R.id.Result)
+
+        var spin1 = arguments?.getString("spinner1").toString()
+        var spin2 = arguments?.getString("spinner2").toString()
+        var result = arguments?.getString("result").toString()
+
+        txtFrom.setText(spin1.toCharArray(), 0, spin1.length)
+        txtTo.setText(spin2.toCharArray(), 0, spin2.length)
+        txtResult.setText(result.toCharArray(), 0, result.length)
+
+        lifecycleScope.launch {
+            delay(3000)
+
+            val fragmentTransaction: FragmentTransaction = parentFragmentManager.beginTransaction()
+
+            fragmentTransaction.replace(R.id.fragment_container_view, CalculationFragment())
+            fragmentTransaction.addToBackStack(null)
+            fragmentTransaction.commit()
+        }
     }
 
     companion object {
